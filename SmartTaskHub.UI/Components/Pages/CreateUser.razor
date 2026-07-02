@@ -1,0 +1,69 @@
+﻿@page "/create-user"
+@rendermode InteractiveServer
+@using SmartTaskHub.UI.Services
+@using System.ComponentModel.DataAnnotations
+@using SmartTaskHub.UI.Services.Users
+@inject IUserHttpService UserServiceClient
+@inject NavigationManager NavManager
+
+<PageTitle>Create User</PageTitle>
+
+<h3>Create New User</h3>
+
+<EditForm Model="@userModel" OnValidSubmit="HandleSubmit" FormName="CreateUserForm">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Username</label>
+        <InputText @bind-Value="userModel.UserName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <InputText @bind-Value="userModel.Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        <InputText @bind-Value="userModel.Password" 
+        type="password" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary" disabled="@isSubmitting">
+        @if (isSubmitting)
+        {
+            <span>Saving...</span>
+        }
+        else
+        {
+
+            <span>Create User</span>
+        }
+    </button>
+</EditForm>
+
+@code {
+    private CreateUserForm userModel = new();
+    private bool isSubmitting = false;
+
+    private async Task HandleSubmit()
+    {
+        isSubmitting = true;
+
+        var request = new CreateUserRequest(
+            userModel.UserName, userModel.Email, userModel.Password);
+        await UserServiceClient.CreateUserAsync(request);
+
+        isSubmitting = false;
+        // Redirect to user list or home
+        NavManager.NavigateTo("/");
+    }
+
+    public class CreateUserForm
+    {
+        [Required] public string UserName { get; set; } = "";
+        [Required, EmailAddress] public string Email { get; set; } = "";
+        [Required, MinLength(6)] public string Password { get; set; } = "";
+    }
+}

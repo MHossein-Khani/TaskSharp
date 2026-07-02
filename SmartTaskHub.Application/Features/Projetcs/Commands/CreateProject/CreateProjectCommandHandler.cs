@@ -4,7 +4,8 @@ using SmartTaskHub.Domain.Entities;
 
 namespace SmartTaskHub.Application.Features.Projetcs.Commands.CreateProject
 {
-    public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand, int>
+    public class CreateProjectCommandHandler : 
+        IRequestHandler<CreateProjectCommand, int>
     {
         private readonly IApplicationDbContext _context;
 

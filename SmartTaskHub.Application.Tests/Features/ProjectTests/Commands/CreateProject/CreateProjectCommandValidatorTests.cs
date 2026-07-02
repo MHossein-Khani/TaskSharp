@@ -1,7 +1,7 @@
 ﻿using FluentValidation.TestHelper;
 using SmartTaskHub.Application.Features.Projetcs.Commands.CreateProject;
 
-namespace SmartTaskHub.Application.Tests.Features.ProjectTests.CreateProject
+namespace SmartTaskHub.Application.Tests.Features.ProjectTests.Commands.CreateProject
 {
     public class CreateProjectCommandValidatorTests
     {

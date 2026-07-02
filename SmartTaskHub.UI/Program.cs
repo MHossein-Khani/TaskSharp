@@ -1,10 +1,24 @@
 using SmartTaskHub.UI.Components;
+using SmartTaskHub.UI.Services.Users;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+    });
+});
+
+builder.Services.AddHttpClient<IUserHttpService, UserHttpService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7251");
+});
 
 var app = builder.Build();
 
@@ -23,5 +37,7 @@ app.UseAntiforgery();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+app.UseCors();
 
 app.Run();
